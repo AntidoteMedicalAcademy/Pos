@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antidote Medical Academy POS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+    }
+    header {
+      background: #004aad;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.5em;
+    }
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+    .products, .cart {
+      flex: 1;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .product {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .product button {
+      background: #004aad;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .product button:hover {
+      background: #003080;
+    }
+    .cart ul {
+      list-style: none;
+      padding: 0;
+    }
+    .cart ul li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #ccc;
+    }
+    .checkout {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .checkout:hover {
+      background: #1f7e34;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Antidote Medical Academy - POS System
+  </header>
+
+  <div class="container">
+    <!-- Products Section -->
+    <div class="products">
+      <h2>Products</h2>
+      <div class="product">
+        <span>First Aid Kit</span>
+        <span>$25</span>
+        <button onclick="addToCart('First Aid Kit', 25)">Add</button>
+      </div>
+      <div class="product">
+        <span>Medical Gloves</span>
+        <span>$10</span>
+        <button onclick="addToCart('Medical Gloves', 10)">Add</button>
+      </div>
+      <div class="product">
+        <span>Stethoscope</span>
+        <span>$50</span>
+        <button onclick="addToCart('Stethoscope', 50)">Add</button>
+      </div>
+      <div class="product">
+        <span>Face Mask Pack</span>
+        <span>$15</span>
+        <button onclick="addToCart('Face Mask Pack', 15)">Add</button>
+      </div>
+    </div>
+
+    <!-- Cart Section -->
+    <div class="cart">
+      <h2>Cart</h2>
+      <ul id="cart-list"></ul>
+      <h3>Total: $<span id="total">0</span></h3>
+      <button class="checkout" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(product, price) {
+      cart.push({product, price});
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartList = document.getElementById('cart-list');
+      cartList.innerHTML = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        const li = document.createElement('li');
+        li.textContent = `${item.product} - $${item.price}`;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = 'X';
+        removeBtn.style.marginLeft = '10px';
+        removeBtn.style.background = 'red';
+        removeBtn.style.color = 'white';
+        removeBtn.style.border = 'none';
+        removeBtn.style.padding = '2px 6px';
+        removeBtn.style.borderRadius = '4px';
+        removeBtn.onclick = () => removeFromCart(index);
+
+        li.appendChild(removeBtn);
+        cartList.appendChild(li);
+      });
+
+      document.getElementById('total').textContent = total;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function checkout() {
+      if(cart.length === 0) {
+        alert('Cart is empty!');
+        return;
+      }
+      alert('Thank you for your purchase from Antidote Medical Academy!');
+      cart = [];
+      renderCart();
+    }
+  </script>
+</body>
+</html>
